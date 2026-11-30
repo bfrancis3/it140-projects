@@ -2,24 +2,38 @@
 #
 # Graded checkpoint: Module Five Project One
 # Later use: conceptual support for M6; movement design for M7
-#
+#SET valid_commands = ["north", "south", "east", "west"]
 # Review the course-provided movement flowchart before completing this file.
 # Write pseudocode, not Python code. Use clear indentation and course-appropriate
 # keywords such as INPUT, OUTPUT, IF, ELSE, WHILE, SET, or similar terms.
 
 # TODO 1: Identify the information the movement process needs.
 # Consider the player's current room and movement command.
-
-# TODO 2: Prompt for and receive the player's movement command.
-
-# TODO 3: Validate whether the requested movement is possible from the
-# current room. Show the decision clearly.
-
-# TODO 4: Describe what happens when the movement command is valid.
-# Include the room update and player output.
-
-# TODO 5: Describe what happens when the movement command is invalid.
-# Include the output the player should receive.
-
-# TODO 6: Show how movement fits into repeated gameplay.
-# The final game continues accepting commands until a required ending occurs.
+SET current_room = "Employee Check-In"
+SET inventory = empty list
+SET game_over = FALSE
+SET valid_commands = ["north", "south", "east", "west"]
+WHILE game_over = FALSE
+    OUTPUT "Enter a direction or get an item."
+    INPUT direction
+    SET direction = lowercase(direction)
+    IF direction is an item collection command THEN
+        PERFORM item collection process
+    ELSE
+        IF direction is invalid_commands AND direction leads to a connected room THEN
+            SET current_room = connected room in direction
+            OUTPUT "You have entered" + current_room
+        ELSE
+            OUTPUT "You cannot move in that direction. Please try again."
+            OUTPUT available exits from current_room
+        ENDIF
+    ENDIF
+    IF current_room = "Command Center" THEN
+        IF inventory contains all six items THEN 
+            OUTPUT "You stopped Lockjaw. You win!"
+        ELSE
+            OUTPUT "Lockjaw completed the sabotage. Game over!"
+        ENDIF
+        SET game_over = TRUE
+    ENDIF
+ENDWHILE
